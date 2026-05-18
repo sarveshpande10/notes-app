@@ -1,0 +1,222 @@
+/* HEADER */
+
+header {
+  background: linear-gradient(90deg, #b06cff, #5b3d91);
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  color: white;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* SEARCH */
+
+input[type="search"] {
+  width: 55%;
+  margin: 40px auto 10px;
+  padding: 16px 22px;
+  border-radius: 999px;
+  border: 1px solid #34374d;
+  background: #1e1f2b;
+  color: white;
+  font-size: 18px;
+  outline: none;
+  transition: 0.2s;
+}
+
+input[type="search"]:focus {
+  border-color: #b06cff;
+  box-shadow: 0 0 10px rgba(176, 108, 255, 0.4);
+}
+
+input[type="search"]::placeholder {
+  color: #9ca3af;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* MAIN */
+
+main {
+  width: 100%;
+  padding: 30px 60px;
+}
+
+/* ADD BUTTON */
+
+main > button {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  border: none;
+  background: #b06cff;
+  color: white;
+  font-size: 28px;
+  margin-bottom: 35px;
+  box-shadow: 0 0 20px rgba(176, 108, 255, 0.5);
+  transition: 0.2s;
+}
+
+main > button:hover {
+  transform: scale(1.05);
+  background: #c084fc;
+}
+
+/* NOTES GRID */
+
+ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 35px;
+}
+
+/* NOTE CARD */
+
+li {
+  background: #1f2130;
+  border: 1px solid #34374d;
+  border-radius: 20px;
+  padding: 30px 24px;
+  text-align: left;
+  min-height:140px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: 0.25s;
+}
+
+li:hover {
+  transform: translateY(-5px);
+  border-color: #b06cff;
+}
+
+li h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+li p {
+  color: #b8bfd3;
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+/* ICONS */
+
+li svg {
+  cursor: pointer;
+  color: #b06cff;
+  transition: 0.2s;
+}
+
+li svg:hover {
+  color: #d8b4fe;
+  transform: scale(1.1);
+}
+
+/* ADD / EDIT SCREEN */
+
+.add-edit-wrapper {
+  width: 70%;
+  margin: 40px auto;
+  background: #1f2130;
+  border: 1px solid #34374d;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* TOP BUTTONS */
+
+.button-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.back-button,
+.done-button {
+  width: 55px;
+  height: 55px;
+  border-radius: 14px;
+  border: none;
+  font-size: 24px;
+  background: #b06cff;
+  color: white;
+  transition: 0.2s;
+}
+
+.back-button:hover,
+.done-button:hover {
+  background: #c084fc;
+  transform: scale(1.05);
+}
+
+/* FORM */
+
+#add-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+#add-edit-form label {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#add-edit-form input,
+#add-edit-form textarea {
+  width: 100%;
+  background: #16171d;
+  border: 1px solid #34374d;
+  color: white;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 17px;
+  outline: none;
+  transition: 0.2s;
+}
+
+#add-edit-form input:focus,
+#add-edit-form textarea:focus {
+  border-color: #b06cff;
+  box-shadow: 0 0 10px rgba(176, 108, 255, 0.35);
+}
+
+#add-edit-form textarea {
+  min-height: 220px;
+  resize: vertical;
+}
+
+#add-edit-form input::placeholder,
+#add-edit-form textarea::placeholder {
+  color: #8b92a8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  input[type="search"] {
+    width: 90%;
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  .add-edit-wrapper {
+    width: 92%;
+  }
+}
