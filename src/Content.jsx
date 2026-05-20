@@ -1,47 +1,52 @@
 import {FaEdit} from 'react-icons/fa'
 import {MdDelete} from 'react-icons/md'
 import { FaPlus } from "react-icons/fa"
+import Search from './Search'
+import { Link, useParams } from 'react-router-dom'
 
-const Content = ({ list, setList, setNewItem, setMode }) => {
+const Content = ({ list, setNewItem, handleDelete, search, setSearch }) => {
 
-    const handleDelete = async (id) => {
-        try {
-            const response = await fetch(`https://notes-api-twqu.onrender.com/list/${id}`, {
-                method: 'DELETE'
-            })
-            if (!response.ok) {
-                throw new Error('Network response was not ok')
-            }
-            const newList = list.filter((item) => item.id !== id)
-            setList(newList)
-        } catch (error) {
-            console.error('Error deleting data:', error.message)
-        }
-    }
+    const date = new Date()
+    const formattedDate = date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    })
 
+    const time = new Date()
+    const formattedTime = time.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit'
+    })
     return (
         <main>
-            <button type='button' onClick={() => {
-                setNewItem({ title: '', description: '' })
-                setMode('add')
-            }}><FaPlus /></button>
+            <Search search={search} setSearch={setSearch} />
+
+            <Link to="/add">
+                <button type='button'><FaPlus /></button>
+            </Link>
 
             {
-                list.length === 0 && (
+                list.length === 0 ? (
                     <p style={{ textAlign: 'center', marginTop: '50px' }}>No notes to display.</p>
-                )
-            }
-
-            {
-                list.length > 0 && (
+                ) :
+                (
                     <ul>
                         {list.map((item) => (
                             <li key={item.id}>
-                                <h2>{item.title} <FaEdit onClick={() => {
-                                    setMode('edit')
-                                    setNewItem(item)
-                                }}/> <MdDelete onClick={() => handleDelete(item.id)} /></h2>
+                                <h2>{item.title} 
+                                    <Link to={`/${item.id}`}>
+                                        <FaEdit onClick={() => {
+                                            setNewItem(item)
+                                        }}/>
+                                    </Link>
+                                    <MdDelete onClick={() => handleDelete(item.id)} />
+                                </h2>
                                 <p>{item.description.length > 10 ? item.description.substring(0, 10) + '...' : item.description}</p>
+                                <div className="datetime-wrapper">
+                                    <p className="datetime">{formattedDate}</p>
+                                    <p className="datetime">{formattedTime}</p>
+                                </div>
                             </li>
                         ))}
                     </ul>

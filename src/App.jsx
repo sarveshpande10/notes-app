@@ -2,16 +2,24 @@ import { useState, useEffect } from 'react'
 import Header from './Header'
 import Content from './Content'
 import AddOrEditNote from './AddOrEditNote'
+import Layout from './Layout'
 import Search from './Search'
 import './App.css'
+import { Routes, Route, useNavigate } from "react-router-dom"
 
 function App() {
-
-  const [mode, setMode] = useState('list') // 'list', 'add', 'edit', 'search'
+  const navigate = useNavigate()
 
   const [list, setList] = useState([])
 
   const [isLoading, setIsLoading] = useState(true)
+
+  const [search, setSearch] = useState('')
+
+  const [newItem, setNewItem] = useState({
+    title: '',
+    description: ''
+  })
 
   useEffect(() => {
     const fetchData = async () => {
@@ -33,12 +41,6 @@ function App() {
     fetchData()
   }, [])
 
-  const [search, setSearch] = useState('')
-
-  const [newItem, setNewItem] = useState({
-    title: '',
-    description: ''
-  })
 
   const addNote = async (e) => {
     e.preventDefault()
@@ -65,7 +67,7 @@ function App() {
 
       const createdNote = await response.json()
       setList([...list, createdNote])
-      setMode('list')
+      navigate('/')
       setNewItem({ 
         title: '', 
         description: '' 
@@ -75,13 +77,32 @@ function App() {
     }
   }
 
+   const handleDelete = async (id) => {
+        try {
+            const response = await fetch(`https://notes-api-twqu.onrender.com/list/${id}`, {
+                method: 'DELETE'
+            })
+            if (!response.ok) {
+                throw new Error('Network response was not ok')
+            }
+            const newList = list.filter((item) => item.id !== id)
+            setList(newList)
+        } catch (error) {
+            console.error('Error deleting data:', error.message)
+        }
+    }
+
   const editNote = async (e) => {
     e.preventDefault()
     if (!newItem.title) {
       alert('Please fill in all fields!')
       return
     }
-    const updatedList = list.map((item) => item.id === newItem.id ? { ...item, title: newItem.title, description: newItem.description } : item)
+    const updatedList = list.map(
+      (item) => item.id === newItem.id ? { 
+        ...item, title: newItem.title, description: newItem.description 
+      } : item)
+
     try {
       const response = await fetch(`https://notes-api-twqu.onrender.com/list/${newItem.id}`, {
         method: 'PUT',
@@ -95,7 +116,7 @@ function App() {
       }
       const updatedNote = await response.json()
       setList(updatedList)
-      setMode('list')
+      navigate('/')
       setNewItem({ 
         title: '', 
         description: '' 
@@ -106,37 +127,40 @@ function App() {
   }
 
   return (
-    <>
-      <Header />
-      { isLoading ? <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading...</p> : (
-      <>
-
-      {mode === 'list' && <> <Search search={search} setSearch={setSearch} /> <Content
-        list={list.filter((item) => item.title.toLowerCase().includes(search.toLowerCase()) || item.description.toLowerCase().includes(search.toLowerCase()))}
-        setList={setList}
-        setNewItem={setNewItem}
-        setMode={setMode}
-      /> </>}
-
-      {mode === 'add' && <AddOrEditNote
-        newItem={newItem}
-        setNewItem={setNewItem}
-        functionName={addNote}
-        setMode={setMode}
-      />}
-
-      {mode === 'edit' && <AddOrEditNote
-        newItem={newItem}
-        setNewItem={setNewItem}
-        functionName={editNote}
-        setMode={setMode}
-      />}
-      </>)
-      }
-      
-      
-    </>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={
+          <>
+            { isLoading ? <p style={{ textAlign: 'center', marginTop: '50px' }}>Loading...</p> : (
+              <Content
+                list={list.filter((item) => item.title.toLowerCase().includes(search.toLowerCase()) 
+                  || item.description.toLowerCase().includes(search.toLowerCase()))}
+                setNewItem={setNewItem}
+                search={search}
+                setSearch={setSearch}
+                handleDelete={handleDelete}
+              />
+            )}
+          </>
+        } />
+        <Route path="add" element={
+          <AddOrEditNote
+            newItem={newItem}
+            setNewItem={setNewItem}
+            functionName={addNote}
+          />
+        } />
+        <Route path=":id" element={
+          <AddOrEditNote
+            newItem={newItem}
+            setNewItem={setNewItem}
+            functionName={editNote}
+          />
+        } />
+      </Route>
+    </Routes>
   )
 }
+      
 
 export default App
